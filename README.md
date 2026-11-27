@@ -4,6 +4,10 @@ A status card for a single-board computer (Raspberry Pi and similar) in Home Ass
 
 It reads the single "monitor" sensor created by the [RPi Reporter MQTT2HA daemon](https://github.com/ironsheep/RPi-Reporter-MQTT2HA-Daemon) (`sensor.rpi_monitor_<hostname>`), which carries all of the board's values as attributes. It is written as a replacement for `ironsheep/lovelace-rpi-monitor-card`, which reads the same sensor but has had no release since March 2023 and no commit since April 2024. Its open issues include [#66, an editor error when the card is registered twice](https://github.com/ironsheep/lovelace-rpi-monitor-card/issues/66), [#68, OS updates not refreshing](https://github.com/ironsheep/lovelace-rpi-monitor-card/issues/68) and [#64, unit missing](https://github.com/ironsheep/lovelace-rpi-monitor-card/issues/64), with no replies from the maintainer.
 
+![Board Monitor Card](https://raw.githubusercontent.com/JUDESTRAHM/lovelace-board-monitor-card/main/screenshot.png)
+
+_The screenshot is rendered from a mocked `hass` object in a test page (see `test/`), with sample values._
+
 This card was tested against a mocked `hass` object in unit tests (jsdom) and in a headless Chromium page (see `test/`). It has not been tested against a real Home Assistant install with a live daemon yet; the attribute names come from the daemon's documented payload. Please report anything that differs.
 
 This is not the same as the System Monitor integration cards: it needs the MQTT daemon's sensor. If you only use the built-in System Monitor integration, a different card is the better fit.
