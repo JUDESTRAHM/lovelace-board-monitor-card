@@ -1,63 +1,60 @@
-# HA Card Template
+# Board Monitor Card
 
-![Illustrative preview of the example card](docs/preview.svg)
+A status card for a single-board computer (Raspberry Pi and similar) in Home Assistant. It shows temperature, CPU load, memory and disk use as colored bars, plus uptime, OS release, pending OS updates, how long ago the board last reported, and any under-voltage or throttling flags. Choose a full card or a one-line glance card per board. No dependencies, one JavaScript file, a visual editor included.
 
-Reusable starter for Home Assistant Lovelace custom cards. **This repository is a development template, not a finished card for the HACS catalog.**
+It reads the single "monitor" sensor created by the [RPi Reporter MQTT2HA daemon](https://github.com/ironsheep/RPi-Reporter-MQTT2HA-Daemon) (`sensor.rpi_monitor_<hostname>`), which carries all of the board's values as attributes. It is written as a replacement for `ironsheep/lovelace-rpi-monitor-card`, which reads the same sensor but has had no release since March 2023 and no commit since April 2024. Its open issues include [#66, an editor error when the card is registered twice](https://github.com/ironsheep/lovelace-rpi-monitor-card/issues/66), [#68, OS updates not refreshing](https://github.com/ironsheep/lovelace-rpi-monitor-card/issues/68) and [#64, unit missing](https://github.com/ironsheep/lovelace-rpi-monitor-card/issues/64), with no replies from the maintainer.
 
-## Features
-- Minimal working custom card and visual editor with entity selection, accent color and name visibility.
-- Seven languages: English, Spanish, Portuguese, French, German, Italian and Dutch.
-- Responsive styling using Home Assistant theme variables, HTML escaping and safe unavailable states.
-- `hacs.json`, HACS validation workflow, Node.js syntax and smoke tests.
-- `main` for reviewed code; `develop` for changes.
+This card was tested against a mocked `hass` object in unit tests (jsdom) and in a headless Chromium page (see `test/`). It has not been tested against a real Home Assistant install with a live daemon yet; the attribute names come from the daemon's documented payload. Please report anything that differs.
 
-## Create a new card
-1. Click **Use this template** (repository owner must enable **Template repository** in Settings).
-2. Follow [New project checklist](docs/NEW_PROJECT.md) to rename the card, editor, resource and tests.
-3. Replace sample functionality, customize the editor, document the configuration and test on Home Assistant.
-4. Validate using `node --check ha-card-template.js` and `node --test tests/card.test.cjs`.
-5. Publish a release and request inclusion in HACS **only for the finished, validated project**.
+This is not the same as the System Monitor integration cards: it needs the MQTT daemon's sensor. If you only use the built-in System Monitor integration, a different card is the better fit.
 
-### Example configuration
+## Install
+
+HACS: open HACS, search for "Board Monitor Card" under Frontend, download, reload the browser.
+
+Manual: copy `board-monitor-card.js` to `config/www/`, then add a dashboard resource `/local/board-monitor-card.js` of type `JavaScript module`.
+
+## Use
+
+Add the card from the card picker ("Board Monitor Card") or in YAML. The entity must be the daemon's monitor sensor, not one of its other sensors.
+
 ```yaml
-type: custom:ha-card-template
-entity: sensor.example
-accent: "#00a6d6"
-show_name: true
+type: custom:board-monitor-card
+entity: sensor.rpi_monitor_pimon1
+name: Garage Pi          # optional, defaults to the board's hostname
+card_style: full         # full | glance
+temp_scale: C            # C | F
 ```
-Load `ha-card-template.js` as a Lovelace JavaScript module before using the example card. No user-specific entities or credentials are included.
 
-## Scope
-The editor and sample entity card are functional starting points, **not** a complete block-based card builder. Reuse architectural patterns rather than copying XPeng/Snapmaker hardware-specific behavior. A future universal card is a separate project.
+## Options
 
----
+| Name | Default | Description |
+| --- | --- | --- |
+| `entity` | required | The daemon's `sensor.rpi_monitor_<host>` sensor |
+| `name` | hostname | Title override |
+| `card_style` | `full` | `full` (bars and details) or `glance` (one line) |
+| `temp_scale` | `C` | `C` or `F` |
+| `show_title` | `true` | Show the title (and board model on the full card) |
+| `show_os` | `true` | Show the OS release; turns red once that Debian release no longer gets security updates (wheezy, jessie, stretch, buster) |
+| `show_updates` | `true` | Show the pending OS update count |
+| `show_age` | `true` | Show time since the last report |
+| `stale_minutes` | `15` | Flag the report as stale after this many minutes |
+| `temp_severity`, `memory_severity`, `fs_severity`, `updates_severity` | see below | Lists of `{from, to, color}`; first match wins |
+| `tap_action` | `more-info` | `more-info`, `navigate`, `url`, `call-service` / `perform-action`, or `none` |
 
-# Plantilla de tarjetas Home Assistant
+Default severity colors: temperature orange from 60 and red from 80 degrees C (always compared in Celsius); memory orange from 61% and red from 75%; disk orange from 61% and red from 86%; pending updates orange from 25 and red from 100.
 
-Base reutilizable para desarrollar tarjetas personalizadas de Lovelace. **Este repositorio es una plantilla de desarrollo, no una tarjeta terminada para el catálogo de HACS.**
-
-## Funciones
-- Tarjeta mínima y editor visual con selección de entidad, color de acento y visibilidad del nombre.
-- Siete idiomas: inglés, español, portugués, francés, alemán, italiano y neerlandés.
-- Diseño adaptable mediante variables de tema de Home Assistant, escape de HTML y gestión de estados no disponibles.
-- Configuración `hacs.json`, validación HACS, pruebas sintácticas y pruebas básicas Node.js.
-- Rama `main` para código revisado y `develop` para desarrollo.
-
-## Crear una tarjeta nueva
-1. Pulsa **Use this template** (el propietario debe activar **Template repository** en Settings).
-2. Sigue la [lista de nuevo proyecto](docs/NEW_PROJECT.md) para renombrar tarjeta, editor, recurso y pruebas.
-3. Sustituye la lógica de ejemplo, personaliza el editor, documenta las opciones y prueba en Home Assistant.
-4. Ejecuta `node --check ha-card-template.js` y `node --test tests/card.test.cjs`.
-5. Publica una Release y solicita la inclusión en HACS **solo cuando el proyecto nuevo esté terminado y validado**.
-
-### Configuración de ejemplo
 ```yaml
-type: custom:ha-card-template
-entity: sensor.example
-accent: "#00a6d6"
-show_name: true
+temp_severity:
+  - { from: 0, to: 54.99, color: "#43a047" }
+  - { from: 55, to: 69.99, color: orange }
+  - { from: 70, to: 200, color: red }
 ```
-Antes de usarla, añade `ha-card-template.js` como recurso JavaScript de Lovelace. No se incluyen entidades ni credenciales personales.
 
-## Alcance
-El editor y la tarjeta de ejemplo son puntos de partida funcionales, **no** un constructor completo de bloques. La futura tarjeta universal será un proyecto independiente.
+## Migrating from custom:rpi-monitor-card
+
+Change `type` to `custom:board-monitor-card`. These keys carry over unchanged: `entity`, `name`, `card_style`, `temp_scale`, `show_title`, `fs_severity`, `temp_severity`, `memory_severity`. Not supported: `name_prefix`, `os_age`, `os_update_severity`, `show_os_age`, `show_update_age`, `show_daemon_upd`, `show_os_upd_count`, the history popup and the reporter-daemon update flag. Use `show_os`, `show_age`, `show_updates` and `updates_severity` instead.
+
+## License
+
+MIT. Independent implementation; no code was copied from other cards.
