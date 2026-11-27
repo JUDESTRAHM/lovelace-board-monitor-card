@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--primary-color:#03a9f4}
+body{margin:0;padding:24px;background:#111;color:#e1e1e1;font-family:Roboto,-apple-system,Helvetica,Arial,sans-serif;width:640px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style>
+<body id="b"></body>
+<script>
+// Test harness only: stand-in for ha-card, which Home Assistant provides.
+customElements.define("ha-card",class extends HTMLElement{constructor(){super();this.style.cssText="display:block;background:#1c1c1c;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.5);color:#e1e1e1"}});
+</script>
+<script type="module">
+import "../board-monitor-card.js";
+const now=Date.now();
+const good={timestamp:new Date(now-120000).toISOString(),rpi_model:"RPi 4 Model B r1.5",fqdn:"pip2iotgw.home",host_name:"pip2iotgw",ux_release:"bookworm",ux_updates:3,up_time_secs:190000,fs_used_prcnt:19,mem_used_prcnt:42,cpu:{load_5min_prcnt:12.5},throttle:["throttled = 0x0","Not throttled"],temperature_c:48.2};
+const bad={timestamp:new Date(now-3*3600000).toISOString(),rpi_model:"RPi 3 Model B",host_name:"oldpi",ux_release:"buster",ux_updates:120,up_time_secs:5000,fs_used_prcnt:90,mem_used_prcnt:80,cpu:{load_5min_prcnt:77},throttle:["throttled = 0x50005","Under-voltage detected"],temperature_c:84};
+const h={states:{"sensor.good":{state:good.timestamp,attributes:good},"sensor.bad":{state:"unknown",attributes:bad}},callService(){}};
+const cfgs=[{entity:"sensor.good"},{entity:"sensor.bad"},{entity:"sensor.good",card_style:"glance"},{entity:"sensor.bad",card_style:"glance",temp_scale:"F"}];
+for(const c of cfgs){const e=document.createElement("board-monitor-card");document.body.appendChild(e);e.setConfig(c);e.hass=h}
+setTimeout(()=>document.title="ready",200);
+</script>
