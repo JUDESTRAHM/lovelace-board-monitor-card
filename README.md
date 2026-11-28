@@ -88,6 +88,8 @@ sections:
 
 8 more ready-made views (living room, bedroom, kitchen, cameras, security, energy, mobile) are in the Home Dashboard Layout Pack ($9): https://dashpack.judestrahm.workers.dev/
 
+Free dashboard guides with copy-paste YAML: https://dashpack.judestrahm.workers.dev/guides/
+
 ## Migrating from custom:rpi-monitor-card
 
 Change `type` to `custom:board-monitor-card`. These keys carry over unchanged: `entity`, `name`, `card_style`, `temp_scale`, `show_title`, `fs_severity`, `temp_severity`, `memory_severity`. Not supported: `name_prefix`, `os_age`, `os_update_severity`, `show_os_age`, `show_update_age`, `show_daemon_upd`, `show_os_upd_count`, the history popup and the reporter-daemon update flag. Use `show_os`, `show_age`, `show_updates` and `updates_severity` instead.
@@ -110,4 +112,6 @@ MIT. Independent implementation; no code was copied from other cards.
 - [lovelace-light-controls-row](https://github.com/JUDESTRAHM/lovelace-light-controls-row): Home Assistant entities-card row for lights: toggle, brightness, color temperature, color sliders, picker and buttons (HACS custom repository; default listing pending)
 - [lovelace-media-shelf-card](https://github.com/JUDESTRAHM/lovelace-media-shelf-card): Home Assistant card: browse playlists or albums of a media player as a cover grid, pick the speaker, tap to play (HACS custom repository; default listing pending)
 - [lovelace-light-popup-sheet-card](https://github.com/JUDESTRAHM/lovelace-light-popup-sheet-card): Home Assistant light tile that opens a full-screen sheet with a big brightness slider and action buttons. Replaces the unmaintained light-popup-card (HACS custom repository; default listing pending)
+- [Card Gate](https://github.com/JUDESTRAHM/lovelace-card-gate): put any card behind a password or confirm tap.
+- [Radio Picker Card](https://github.com/JUDESTRAHM/lovelace-radio-picker-card): radio station picker.
 
