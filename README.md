@@ -55,6 +55,39 @@ temp_severity:
   - { from: 70, to: 200, color: red }
 ```
 
+## Example dashboard
+
+A small sample view you can paste into the raw configuration editor (replace the placeholder entity ids with your own):
+
+```yaml
+title: Servers
+path: servers
+type: sections
+max_columns: 1
+sections:
+  - type: grid
+    cards:
+      - type: custom:board-monitor-card
+        entity: sensor.rpi_monitor_pimon1
+        name: Garage Pi
+        card_style: full
+        temp_scale: C
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: tile
+            entity: light.office
+          - type: tile
+            entity: climate.thermostat
+          - type: tile
+            entity: cover.garage_door
+          - type: tile
+            entity: lock.front_door
+```
+
+8 more ready-made views (living room, bedroom, kitchen, cameras, security, energy, mobile) are in the Home Dashboard Layout Pack ($9): https://dashpack.judestrahm.workers.dev/
+
 ## Migrating from custom:rpi-monitor-card
 
 Change `type` to `custom:board-monitor-card`. These keys carry over unchanged: `entity`, `name`, `card_style`, `temp_scale`, `show_title`, `fs_severity`, `temp_severity`, `memory_severity`. Not supported: `name_prefix`, `os_age`, `os_update_severity`, `show_os_age`, `show_update_age`, `show_daemon_upd`, `show_os_upd_count`, the history popup and the reporter-daemon update flag. Use `show_os`, `show_age`, `show_updates` and `updates_severity` instead.
@@ -62,3 +95,15 @@ Change `type` to `custom:board-monitor-card`. These keys carry over unchanged: `
 ## License
 
 MIT. Independent implementation; no code was copied from other cards.
+
+## More cards by the same author
+
+- [activity-feed-card](https://github.com/JUDESTRAHM/activity-feed-card): Activity feed card for Home Assistant: entity changes, calendar events and notifications in one timeline (maintained replacement for home-feed-card) (in HACS default)
+- [lovelace-room-banner-card](https://github.com/JUDESTRAHM/lovelace-room-banner-card): Home Assistant Lovelace card: a linkable room banner with a heading and live entity glances. Dependency-free, with a visual editor (in HACS default)
+- [lovelace-glance-weather-card](https://github.com/JUDESTRAHM/lovelace-glance-weather-card): A compact Home Assistant weather card: condition, temperature, high/low and a few details, with a visual editor (in HACS default)
+- [lovelace-round-sensor-card](https://github.com/JUDESTRAHM/lovelace-round-sensor-card): Circular gauge card for Home Assistant: one sensor as a ring with color stops. Maintained replacement for circle-sensor-card (in HACS default)
+- [lovelace-camera-wall-card](https://github.com/JUDESTRAHM/lovelace-camera-wall-card): Lovelace camera card: one big camera plus thumbnails, jumps to the camera with motion. Visual editor, no dependencies (in HACS default)
+- [lovelace-entity-panel-card](https://github.com/JUDESTRAHM/lovelace-entity-panel-card): Shows the controls of an entity's more-info dialog inline as a Home Assistant card (in HACS default)
+- [lovelace-zha-device-table-card](https://github.com/JUDESTRAHM/lovelace-zha-device-table-card): Sortable table of ZHA (Zigbee) devices with LQI, RSSI, availability and last seen for Home Assistant dashboards (in HACS default)
+- [lovelace-desk-height-card](https://github.com/JUDESTRAHM/lovelace-desk-height-card): Sit/stand desk card for Home Assistant: live height, animated desk drawing, up/down/stop and height presets. Replaces the unmaintained linak-desk-card (in HACS default)
+- [lovelace-energy-wheel-card](https://github.com/JUDESTRAHM/lovelace-energy-wheel-card): Home Assistant card: solar, grid, home and battery as a wheel of animated arrows, with power, energy and money views (HACS custom repository; default listing pending)
